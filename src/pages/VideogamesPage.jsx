@@ -18,7 +18,7 @@ export default function VideogamesPage() {
     <>
       <div className="row row-cols-3">
         {videogames.map((videogame) => (
-          <CardComponent videogame={videogame} />
+          <CardComponent key={videogame.id} videogame={videogame} />
         ))}
       </div>
     </>
