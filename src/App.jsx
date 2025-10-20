@@ -1,9 +1,9 @@
 import { BrowserRouter, NavLink, Route, Routes } from "react-router-dom";
 import DefaultLayout from "./assets/layouts/DefaultLayout";
-import NavbarComponent from "./components/NavbarComponent";
 import HomePage from "./pages/HomePage";
 import VideogamesPage from "./pages/VideogamesPage";
 import PlatformPage from "./pages/PlatformsPage";
+import VideogameDetailPage from "./pages/VideogameDetailPage";
 
 function App() {
   return (
@@ -14,6 +14,7 @@ function App() {
             <Route path="/" element={<HomePage></HomePage>} />
             <Route path="/videogames" element={<VideogamesPage />} />
             <Route path="/platforms" element={<PlatformPage />} />
+            <Route path="/videogame/:id" element={<VideogameDetailPage />} />
           </Route>
         </Routes>
       </BrowserRouter>
