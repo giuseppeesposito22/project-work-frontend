@@ -9,7 +9,9 @@ export default function DefaultLayout() {
       </header>
 
       <main>
-        <Outlet />
+        <div className="container my-5">
+          <Outlet />
+        </div>
       </main>
     </>
   );
