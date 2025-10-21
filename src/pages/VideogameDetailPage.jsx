@@ -16,9 +16,23 @@ export default function VideogameDetailPage() {
 
   useEffect(() => fetchVideogame(), []);
 
+  const getPlatformBadgeClass = (platformName) => {
+    const platform = platformName.toLowerCase();
+
+    if (platform.includes("playstation") || platform.includes("ps")) {
+      return "badge text-bg-primary mx-1";
+    } else if (platform.includes("xbox")) {
+      return "badge text-bg-success mx-1";
+    } else if (platform.includes("nintendo") || platform.includes("switch")) {
+      return "badge text-bg-danger mx-1";
+    } else if (platform.includes("pc") || platform.includes("windows"))
+      return "badge text-bg-dark mx-1";
+  };
+
   return (
     <>
       <div className="row">
+        <h2 className="fw-bold my-2">{videogame.name}</h2>
         <div className="col-6">
           <div>
             <img
@@ -29,16 +43,27 @@ export default function VideogameDetailPage() {
           </div>
         </div>
         <div className="col-6 ">
-          <h2>{videogame.name}</h2>
-          <span>{videogame.description}</span>
-          <br />
+          <span class="fw-bold">Piattaforme:</span>
           {videogame.platforms?.map((plat) => (
-            <span key={plat.id} className="badge text-bg-secondary me-2">
+            <span key={plat.id} className={getPlatformBadgeClass(plat.name)}>
               {plat.name}
             </span>
           ))}
-          <h3>Developer: {videogame.developer}</h3>
-          <h4>{videogame.price}€</h4>
+          <div className="my-3">
+            <span>{videogame.description}</span>
+          </div>
+
+          <div className="my-3">
+            <span className="fw-bold">Developer: </span>
+            <span>{videogame.developer}</span>
+          </div>
+          <div class="release-date">
+            <span class="fw-bold">Uscita: </span>
+            <span>{new Date(videogame.releaseDate).getFullYear()}</span>
+          </div>
+          <div className="price my-3">
+            <span className="fw-bold fs-2">€{videogame.price}</span>
+          </div>
         </div>
       </div>
     </>
