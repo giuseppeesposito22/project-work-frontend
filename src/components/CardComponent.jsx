@@ -1,9 +1,13 @@
 import { Link } from "react-router-dom";
 
-export default function CardComponent({ videogame }) {
+export default function CardComponent({
+  videogame,
+  handleAddVideogameToCompare,
+  disabled,
+}) {
   return (
     <>
-      <div className="col my-3">
+      <div className="col d-flex justify-content-center my-3">
         <div className="card" style={{ width: "18rem", height: "500px" }}>
           <img
             src={`http://localhost:8080/img/${videogame.img}`}
@@ -16,11 +20,23 @@ export default function CardComponent({ videogame }) {
             alt="..."
           />
           <div className="card-body">
-            <h5 className="card-title">{videogame.title}</h5>
+            <h5 className="card-title text-center">{videogame.name}</h5>
 
-            <Link to={`/videogame/${videogame.id}`} className="btn btn-primary">
-              Vai ai dettagli
-            </Link>
+            <div className="d-flex justify-content-between mt-3">
+              <Link
+                to={`/videogame/${videogame.id}`}
+                className="btn btn-primary"
+              >
+                Vai ai dettagli
+              </Link>
+              <button
+                className="btn btn-secondary"
+                onClick={() => handleAddVideogameToCompare(videogame.id)}
+                disabled={disabled}
+              >
+                Confronta
+              </button>
+            </div>
           </div>
         </div>
       </div>
