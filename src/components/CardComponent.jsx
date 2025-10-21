@@ -8,7 +8,7 @@ export default function CardComponent({
   return (
     <>
       <div className="col d-flex justify-content-center my-3">
-        <div className="card" style={{ width: "18rem", height: "500px" }}>
+        <div className="card" style={{ width: "18rem", height: "520px" }}>
           <img
             src={`http://localhost:8080/img/${videogame.img}`}
             className="card-img-top"
@@ -25,12 +25,12 @@ export default function CardComponent({
             <div className="d-flex justify-content-between mt-3">
               <Link
                 to={`/videogame/${videogame.id}`}
-                className="btn btn-primary"
+                className="btn btn-primary btn-sm"
               >
                 Vai ai dettagli
               </Link>
               <button
-                className="btn btn-secondary"
+                className="btn btn-secondary btn-sm"
                 onClick={() => handleAddVideogameToCompare(videogame.id)}
                 disabled={disabled}
               >
