@@ -24,9 +24,6 @@ export default function NavbarComponent() {
               <NavLink className="nav-link" to="/videogames">
                 Videogames
               </NavLink>
-              <NavLink className="nav-link" to="/platforms">
-                Platforms
-              </NavLink>
             </div>
           </div>
         </div>
