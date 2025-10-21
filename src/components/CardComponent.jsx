@@ -4,10 +4,15 @@ export default function CardComponent({ videogame }) {
   return (
     <>
       <div className="col my-3">
-        <div className="card" style={{ width: "18rem" }}>
+        <div className="card" style={{ width: "18rem", height: "500px" }}>
           <img
             src={`http://localhost:8080/img/${videogame.img}`}
             className="card-img-top"
+            style={{
+              height: "400px",
+              objectFit: "cover",
+              objectPosition: "center",
+            }}
             alt="..."
           />
           <div className="card-body">
