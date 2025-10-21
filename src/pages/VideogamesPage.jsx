@@ -15,13 +15,13 @@ export default function VideogamesPage() {
   };
 
   const handleAddVideogameToCompare = (id) => {
-    if (videogamesToComapare.length < 2) {
-      axios.get(`http://localhost:8080/api/videogames/${id}`).then((res) => {
-        const vg = res.data.videogame;
-        console.log(videogamesToComapare);
-        setVideogamesToCompare((prev) => [...prev, vg]);
-      });
-    }
+    if (videogamesToComapare.length >= 2) return;
+    if (videogamesToComapare.some((vg) => vg.id === id)) return;
+    axios.get(`http://localhost:8080/api/videogames/${id}`).then((res) => {
+      const vg = res.data.videogame;
+      console.log(videogamesToComapare);
+      setVideogamesToCompare((prev) => [...prev, vg]);
+    });
   };
 
   const handleRemoveVideogame = (id) => {
