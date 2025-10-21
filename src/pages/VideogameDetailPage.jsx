@@ -1,6 +1,6 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Navigate, useParams } from "react-router-dom";
 
 export default function VideogameDetailPage() {
   const { id } = useParams();
@@ -32,39 +32,48 @@ export default function VideogameDetailPage() {
   return (
     <>
       <div className="row">
-        <h2 className="fw-bold my-2">{videogame.name}</h2>
-        <div className="col-6">
-          <div>
-            <img
-              src={`http://localhost:8080/img/${videogame.img}`}
-              alt=""
-              className="w-75"
-            />
-          </div>
-        </div>
-        <div className="col-6 ">
-          <span class="fw-bold">Piattaforme:</span>
-          {videogame.platforms?.map((plat) => (
-            <span key={plat.id} className={getPlatformBadgeClass(plat.name)}>
-              {plat.name}
-            </span>
-          ))}
-          <div className="my-3">
-            <span>{videogame.description}</span>
-          </div>
+        {videogame && videogame.name ? (
+          <>
+            <h2 className="fw-bold my-2">{videogame.name}</h2>
+            <div className="col-6">
+              <div>
+                <img
+                  src={`http://localhost:8080/img/${videogame.img}`}
+                  alt=""
+                  className="w-75"
+                />
+              </div>
+            </div>
+            <div className="col-6 ">
+              <span class="fw-bold">Piattaforme:</span>
+              {videogame.platforms?.map((plat) => (
+                <span
+                  key={plat.id}
+                  className={getPlatformBadgeClass(plat.name)}
+                >
+                  {plat.name}
+                </span>
+              ))}
+              <div className="my-3">
+                <span>{videogame.description}</span>
+              </div>
 
-          <div className="my-3">
-            <span className="fw-bold">Developer: </span>
-            <span>{videogame.developer}</span>
-          </div>
-          <div class="release-date">
-            <span class="fw-bold">Uscita: </span>
-            <span>{new Date(videogame.releaseDate).getFullYear()}</span>
-          </div>
-          <div className="price my-3">
-            <span className="fw-bold fs-2">€{videogame.price}</span>
-          </div>
-        </div>
+              <div className="my-3">
+                <span className="fw-bold">Developer: </span>
+                <span>{videogame.developer}</span>
+              </div>
+              <div class="release-date">
+                <span class="fw-bold">Uscita: </span>
+                <span>{new Date(videogame.releaseDate).getFullYear()}</span>
+              </div>
+              <div className="price my-3">
+                <span className="fw-bold fs-2">€{videogame.price}</span>
+              </div>
+            </div>
+          </>
+        ) : (
+          <h1>Videogame not found</h1>
+        )}
       </div>
     </>
   );
