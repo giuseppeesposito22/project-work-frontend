@@ -6,7 +6,7 @@ export default function HomePage() {
         th:style="'height: 90vh'"
       >
         <h1 class="bg-light bg-opacity-50 p-5 rounded-3 border border-dark border-opacity-50">
-          Back-end GameHub
+          Front-end GameHub
         </h1>
       </div>
     </>
