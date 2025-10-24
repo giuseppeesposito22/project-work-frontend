@@ -15,7 +15,7 @@ export default function VideogameCompareComponent({ videogame, handleRemove }) {
   return (
     <>
       <div className="col-6 d-flex justify-content-center">
-        <div className="card" style={{ width: "18rem", height: "500px" }}>
+        <div className="card card-compare">
           <img
             src={`http://localhost:8080/img/${videogame.img}`}
             style={{
@@ -25,7 +25,7 @@ export default function VideogameCompareComponent({ videogame, handleRemove }) {
               position: "relative",
             }}
             className="card-img-top"
-            alt="..."
+            alt={videogame.name}
           />
           <div className="card-body">
             <h5 className="card-title">{videogame.name}</h5>

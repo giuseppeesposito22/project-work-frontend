@@ -8,7 +8,7 @@ export default function CardComponent({
   return (
     <>
       <div className="col d-flex justify-content-center my-3">
-        <div className="card" style={{ width: "18rem", height: "520px" }}>
+        <div className="card card-component">
           <img
             src={`http://localhost:8080/img/${videogame.img}`}
             className="card-img-top"
@@ -17,7 +17,7 @@ export default function CardComponent({
               objectFit: "cover",
               objectPosition: "center",
             }}
-            alt="..."
+            alt={videogame.name}
           />
           <div className="card-body">
             <h5 className="card-title text-center">{videogame.name}</h5>
