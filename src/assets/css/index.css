@@ -4,3 +4,13 @@ body {
   background-size: cover;
   background-position: center;
 }
+
+.card-component {
+  width: 18rem;
+  height: 520px;
+}
+
+.card-compare {
+  width: 18rem;
+  height: 500px;
+}
